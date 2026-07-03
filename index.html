@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Красніков Сергій — Резюме</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --surface:#121212;
+    --surface-2:#1c1c1e;
+    --line:#262628;
+    --text:#ffffff;
+    --muted:#8e8e93;
+    --muted-2:#aeaeb2;
+    --accent:#ffe600;        /* теплий «світловий» акцент */
+    --accent-soft:#2a2a14;
+    --radius:22px;
+    --radius-sm:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:24px 16px 64px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+
+  /* ── Hero card ── */
+  .hero{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+    display:flex;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-80px;top:-80px;
+    width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle at center, rgba(255,230,0,.10), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-info{min-width:0}
+  .hero-info h1{
+    font-size:clamp(26px,5vw,38px);
+    font-weight:800;letter-spacing:-.03em;line-height:1.05;
+  }
+  .role{
+    margin-top:10px;color:var(--accent);
+    font-weight:600;font-size:15px;letter-spacing:.01em;
+  }
+  .tagline{margin-top:14px;color:var(--muted-2);font-size:15px;max-width:46ch}
+
+  /* ── Contact row ── */
+  .contacts{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;margin-top:16px;
+  }
+  .contact{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius-sm);padding:14px 16px;
+    display:flex;flex-direction:column;gap:2px;
+    text-decoration:none;color:var(--text);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  a.contact:hover{border-color:#3a3a3c;background:var(--surface-2)}
+  .contact .k{font-size:12px;color:var(--muted);font-weight:500}
+  .contact .v{font-size:15px;font-weight:600;letter-spacing:-.01em;word-break:break-word}
+
+  /* ── Sections ── */
+  section{margin-top:36px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-left:4px;
+  }
+  .sec-head h2{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sec-head .rule{flex:1;height:1px;background:var(--line)}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 26px;
+  }
+  .card + .card{margin-top:14px}
+
+  .about{font-size:16px;color:var(--muted-2);line-height:1.65}
+  .about strong{color:var(--text);font-weight:600}
+
+  /* ── Experience / education item ── */
+  .item-title{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .item-sub{margin-top:3px;color:var(--accent);font-size:14px;font-weight:600}
+  .item-meta{margin-top:2px;color:var(--muted);font-size:13px}
+  .bullets{margin-top:14px;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .bullets li{position:relative;padding-left:22px;color:var(--muted-2);font-size:15px}
+  .bullets li::before{
+    content:"";position:absolute;left:2px;top:9px;
+    width:7px;height:7px;border-radius:2px;background:var(--accent);
+  }
+
+  /* ── Skills ── */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    background:var(--surface-2);border:1px solid var(--line);
+    border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;color:var(--text);
+  }
+  .chip.key{background:var(--accent-soft);border-color:#46460f;color:#fff}
+
+  /* ── Languages ── */
+  .langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .lang{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px}
+  .lang .name{font-weight:700;font-size:16px}
+  .lang .lvl{margin-top:3px;color:var(--muted);font-size:13px}
+  .bar{margin-top:11px;height:6px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+  .bar > span{display:block;height:100%;border-radius:6px;background:var(--accent)}
+
+  footer{margin-top:48px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+
+  @media (max-width:560px){
+    .hero{padding:26px 20px}
+    .hero-info h1{font-size:28px}
+    .card{padding:20px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-info">
+      <h1>Красніков Сергій<br>Сергійович</h1>
+      <div class="role">Спеціаліст підтримки клієнтів · Розробник Telegram-ботів</div>
+      <p class="tagline">Допомагаю користувачам у чаті швидко, спокійно та по суті. Будую цифрові рішення — і залишаюся поруч, коли потрібна підтримка.</p>
+    </div>
+  </div>
+
+  <!-- Contacts -->
+  <div class="contacts">
+    <a class="contact" href="tel:+380667561236"><span class="k">Телефон</span><span class="v">+380 66 756 12 36</span></a>
+    <a class="contact" href="mailto:krasnikov0212@gmail.com"><span class="k">Email</span><span class="v" style="font-size:13px;letter-spacing:-.02em">krasnikov0212@gmail.com</span></a>
+    <div class="contact"><span class="k">Локація</span><span class="v">Батумі, Грузія</span></div>
+    <div class="contact"><span class="k">Дата народження</span><span class="v">12 жовтня 2005</span></div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="sec-head"><h2>Про мене</h2><span class="rule"></span></div>
+    <div class="card">
+      <p class="about">Розробник цифрових рішень та <strong>Telegram-ботів</strong> під запит клієнтів — від ідеї до впровадження й подальшого супроводу. Маю реальний досвід спілкування з користувачами в текстовому форматі: консультую, відповідаю на запитання та залагоджую конфліктні ситуації спокійно й аргументовано. <strong>Дуже швидко й грамотно друкую</strong>, тому в чаті почуваюся максимально впевнено. Шукаю роботу, де можу бути найкориснішим в <strong>підтримці клієнтів</strong>: уважно слухати, швидко знаходити рішення й залишати в людини приємне враження від звернення.</p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="sec-head"><h2>Досвід</h2><span class="rule"></span></div>
+    <div class="card">
+      <div class="item-title">Фриланс — розробка та підтримка цифрових рішень</div>
+      <div class="item-sub">Розробник Telegram-ботів · Підтримка користувачів</div>
+      <div class="item-meta">Віддалено</div>
+      <ul class="bullets">
+        <li>Розробка цифрових рішень та Telegram-ботів для клієнтів під конкретні задачі.</li>
+        <li>Консультування й технічна підтримка користувачів після впровадження.</li>
+        <li>Допомога у вирішенні технічних питань у текстовому форматі — швидко та зрозуміло.</li>
+        <li>Робота в ролі підтримки на фрилансі для тих, кому вона була потрібна.</li>
+        <li>Залагодження складних і конфліктних звернень із збереженням лояльності клієнта.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="sec-head"><h2>Освіта</h2><span class="rule"></span></div>
+    <div class="card">
+      <div class="item-title">Бердянський державний педагогічний університет (БДПУ)</div>
+      <div class="item-sub">Факультет фізико-математичної, комп'ютерної та технологічної освіти</div>
+      <div class="item-meta">Спеціальність: Професійна освіта (Цифрові технології)</div>
+      <ul class="bullets">
+        <li>Навчання триває (4 курс бакалаврату, дистанційна форма).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="item-title">Бердянський НВК №1 «Мрія»</div>
+      <div class="item-sub">с. Нововасилівка, Запорізька область</div>
+      <div class="item-meta">Повна загальна середня освіта — завершив 11 класів</div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="sec-head"><h2>Навички</h2><span class="rule"></span></div>
+    <div class="card">
+      <div class="chips">
+        <span class="chip">Швидкий набір тексту</span>
+        <span class="chip">Грамотне письмове мовлення</span>
+        <span class="chip">Клієнтоорієнтованість</span>
+        <span class="chip">Уважність до деталей</span>
+        <span class="chip">Робота з великим обсягом інформації</span>
+        <span class="chip">Цифрова грамотність</span>
+        <span class="chip">Швидкий пошук інформації</span>
+        <span class="chip">Вирішення конфліктних ситуацій</span>
+        <span class="chip">Відповідальність</span>
+        <span class="chip">Здатність швидко навчатися</span>
+        <span class="chip">Стресостійкість</span>
+        <span class="chip">Багатозадачність</span>
+        <span class="chip">Самоорганізація у віддаленій роботі</span>
+        <span class="chip">Базова автоматизація / програмування</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section id="languages">
+    <div class="sec-head"><h2>Мови</h2><span class="rule"></span></div>
+    <div class="langs">
+      <div class="lang">
+        <div class="name">Українська</div>
+        <div class="lvl">Вільно</div>
+        <div class="bar"><span style="width:100%"></span></div>
+      </div>
+      <div class="lang">
+        <div class="name">Російська</div>
+        <div class="lvl">Вільно</div>
+        <div class="bar"><span style="width:100%"></span></div>
+      </div>
+      <div class="lang">
+        <div class="name">Англійська</div>
+        <div class="lvl">A2 — базовий</div>
+        <div class="bar"><span style="width:40%"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+  </footer>
+
+</div>
+</body>
+</html>
